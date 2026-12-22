@@ -10,6 +10,15 @@ class Slugify(unittest.TestCase):
     def test_a_run_of_separators_becomes_one_hyphen(self) -> None:
         self.assertEqual(slugify("a  b"), "a-b")
 
+    def test_an_accented_letter_is_kept(self) -> None:
+        self.assertEqual(slugify("Café"), "café")
+
+    def test_accented_words_are_joined_by_a_hyphen(self) -> None:
+        self.assertEqual(slugify("Crème brûlée"), "crème-brûlée")
+
+    def test_text_in_another_script_is_kept(self) -> None:
+        self.assertEqual(slugify("日本"), "日本")
+
 
 class TruncatedSlug(unittest.TestCase):
     def test_a_long_slug_is_cut_to_width_inside_a_word(self) -> None:
