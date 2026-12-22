@@ -8,7 +8,7 @@ def truncated_slug(text: str, width: int) -> str:
 
 
 def slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return re.sub(r"[\W_]+", "-", text.lower()).strip("-")
 
 
 def title_from_slug(slug: str) -> str:
