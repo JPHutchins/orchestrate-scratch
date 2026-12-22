@@ -1,6 +1,6 @@
 import unittest
 
-from textkit import slugify, truncated_slug
+from textkit import slugify, title_from_slug, truncated_slug
 
 
 class Slugify(unittest.TestCase):
@@ -31,6 +31,17 @@ class TruncatedSlug(unittest.TestCase):
 
     def test_text_without_usable_characters_gives_an_empty_slug(self) -> None:
         self.assertEqual(truncated_slug("!!!", 5), "")
+
+
+class TitleFromSlug(unittest.TestCase):
+    def test_each_word_is_capitalised(self) -> None:
+        self.assertEqual(title_from_slug("hello-world"), "Hello World")
+
+    def test_a_letter_after_a_digit_stays_lowercase(self) -> None:
+        self.assertEqual(title_from_slug("3d-model"), "3d Model")
+
+    def test_an_empty_slug_gives_an_empty_title(self) -> None:
+        self.assertEqual(title_from_slug(""), "")
 
 
 if __name__ == "__main__":
